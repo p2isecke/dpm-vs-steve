@@ -320,8 +320,8 @@ footer .links a{color:var(--ink)}
       <details class="about">
         <summary>About the data</summary>
         <div>
-          <p>Covers the complete-set challenges only, from Sep 2022 to Oct 2026. Side quests are listed separately and don't count toward the score.</p>
-          <p>For attempts #1 to #20, results come from the running record DPM states in each video's description (for example, "my current record is 10 wins and 9 losses"). For #21 to #27 he stopped stating it, so those results come from the video comments, where fans congratulate or commiserate and some keep a tally. Their tallies match this scoreboard.</p>
+          <p>Covers the complete-set challenges only, from Sep 2022 to Dec 2026. Side quests are listed separately and don't count toward the score.</p>
+          <p>For attempts #1 to #20, results come from the running record DPM states in each video's description (for example, "my current record is 10 wins and 9 losses"). From #21 on he stopped stating it, so those results come from the video comments, where fans congratulate or commiserate and some keep a tally. Their tallies match this scoreboard.</p>
         </div>
       </details>
     </div>
@@ -365,7 +365,7 @@ footer .links a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p><b>Fan-made and unofficial.</b> Not affiliated with or endorsed by Deep Pocket Monster, Card Party, The Pokémon Company, Nintendo, Creatures or GAME FREAK. Set logos, card images, Diglett and video thumbnails belong to their owners and are shown for fan commentary.</p>
-    <p>Data checked Nov 2, 2026.</p>
+    <p>Data checked Dec 3, 2026.</p>
     <div class="links"><a href="privacy.html">Privacy policy</a><a href="#stats">About the data</a></div>
   </div>
 </footer>
@@ -429,7 +429,9 @@ const A = [
  {d:"2026-09-22",set:"Ascended Heroes",img:"ascended-heroes",era:"modern",clock:"48:00",lim:"48 hours",min:2880,where:"New York City",id:"Ky4o9jZpDW4",r:"L",src:"comments",
   note:"295 cards, the biggest English set ever printed."},
  {d:"2026-10-22",set:"Perfect Order",img:"perfect-order",era:"modern",clock:"02:04",lim:"124 minutes",min:124,where:"Frank and Son Collectibles",id:"GxUqDxMHjxA",r:"W",src:"comments",
-  note:"124 cards in 124 minutes, with a catch: the binder had to be filled in order."}
+  note:"124 cards in 124 minutes, with a catch: the binder had to be filled in order."},
+ {d:"2026-12-01",set:"Hidden Fates",img:"hidden-fates",era:"modern",clock:"48:00",lim:"48 hours",min:2880,where:"With help from Slims HQ, IanwithIan and 026Gonzo",id:"X7Ds_5IfGUM",r:"W",src:"comments",
+  note:"His first Grand Master set: every card, every reverse holo and every promo."}
 ];
 A.forEach((a,i)=>a.n=i+1);
 
@@ -541,12 +543,12 @@ function renderStats(){
 function renderChart(){
   const W=720,H=250,L=40,R=46,T=20,B=34;
   const ys=[];let c=0;A.forEach(a=>{c+=a.r==="W"?1:-1;ys.push(c)});
-  const min=-2,max=6;
+  const min=Math.floor(Math.min(-2,...ys)/2)*2,max=Math.ceil(Math.max(6,...ys)/2)*2;
   const x=n=>L+(n-1)*(W-L-R)/(A.length-1);
   const y=v=>T+(max-v)*(H-T-B)/(max-min);
   let g="";
   for(let v=min;v<=max;v+=2)g+=`<line class="${v===0?"z":"g"}" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-10}" y="${y(v)+4}" text-anchor="end">${v>0?"+"+v:v}</text>`;
-  [1,9,18,27].forEach(n=>g+=`<text class="ax" x="${x(n)}" y="${H-10}" text-anchor="middle">#${n} · ${A[n-1].d.slice(0,4)}</text>`);
+  [1,Math.round(A.length/3),Math.round(A.length*2/3),A.length].forEach(n=>g+=`<text class="ax" x="${x(n)}" y="${H-10}" text-anchor="middle">#${n} · ${A[n-1].d.slice(0,4)}</text>`);
   const pts=ys.map((v,i)=>[x(i+1),y(v)]);
   const line="M"+pts.map(p=>p.join(",")).join(" L");
   const area=`M${x(1)},${y(0)} L`+pts.map(p=>p.join(",")).join(" L")+` L${x(A.length)},${y(0)} Z`;
