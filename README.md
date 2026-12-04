@@ -1,6 +1,6 @@
-# WHFIOWHGIA
+# DPM vs. Steve
 
-**Will He Finish It Or Will He Give It Away?**
+**Will he finish it or will he give it away?**
 
 A fan-made scoreboard of every Deep Pocket Monster complete-the-set challenge: DPM against Steve the clock.
 
